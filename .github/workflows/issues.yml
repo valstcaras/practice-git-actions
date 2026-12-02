@@ -1,0 +1,9 @@
+name: Handle issues
+on: issues
+jobs:
+    info:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Output event details on issue creation
+              # access only the event details when an issue is created
+              run: echo "${{ toJson(github.event) }}"
